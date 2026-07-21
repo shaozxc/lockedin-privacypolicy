@@ -8,137 +8,97 @@
 <meta name="theme-color" content="#1c1a2e">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Alegreya+SC:wght@700&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
 <style>
-  /* Crimson Void — mirrors constants/theme.ts */
+  /* Restrained take on the app's palette. A legal page should read as a
+     document, not a game screen — brand colour and type only, no ornament. */
   :root{
-    --bg:#1c1a2e; --elevated:#242238; --card:#2a2740; --inset:#1a1830;
-    --border:#3a3460; --border-mid:#4a4770;
-    --text:#f2e6c8; --muted:#9e9ab8; --disabled:#787496;
-    --crimson:#c05043; --crimson-deep:#a03020; --crimson-text:#e07868;
-    --ember:#f0c040; --ember-deep:#a07800;
-    --r-sm:8px; --r-md:12px; --r-lg:16px; --r-full:999px;
+    --bg:#1c1a2e; --inset:#232037;
+    --border:#332e52; --border-soft:#2a2643;
+    --text:#e9dfc6; --body:#c4bcd4; --muted:#8e8aa8;
+    --accent:#e0a89a;
+    --r:6px;
   }
   *{box-sizing:border-box}
   html{-webkit-text-size-adjust:100%}
   body{
-    margin:0; background:var(--bg); color:var(--text);
+    margin:0; background:var(--bg); color:var(--body);
     font-family:'DM Sans',system-ui,-apple-system,sans-serif;
-    font-size:16px; line-height:1.7;
-    background-image:
-      radial-gradient(ellipse 80% 50% at 50% -10%, rgba(192,80,67,.16), transparent 70%),
-      radial-gradient(ellipse 60% 40% at 90% 10%, rgba(240,192,64,.05), transparent 70%);
-    background-repeat:no-repeat;
+    font-size:16.5px; line-height:1.75;
+    -webkit-font-smoothing:antialiased;
   }
-  .wrap{max-width:760px; margin:0 auto; padding:0 20px 96px}
+  .wrap{max-width:660px; margin:0 auto; padding:0 24px 100px}
 
-  /* Header */
-  header{text-align:center; padding:64px 0 40px}
-  .sigil{
-    width:76px; height:76px; margin:0 auto 22px; border-radius:var(--r-lg);
-    background:linear-gradient(150deg,#2a2740,#1a1830);
-    border:1px solid var(--border-mid);
-    display:flex; align-items:center; justify-content:center;
-    box-shadow:0 10px 34px rgba(0,0,0,.5), inset 0 1px 0 rgba(242,230,200,.06);
-  }
-  .sigil svg{width:38px; height:38px; display:block}
+  header{padding:80px 0 0}
   .brand{
-    font-family:'Alegreya SC',Georgia,serif; font-weight:700;
-    font-size:15px; letter-spacing:.24em; text-transform:uppercase;
-    color:var(--ember); margin:0 0 14px;
+    font-family:'DM Sans',sans-serif; font-weight:500;
+    font-size:12px; letter-spacing:.2em; text-transform:uppercase;
+    color:var(--muted); margin:0 0 28px;
   }
   h1{
-    font-family:'Fraunces',Georgia,serif; font-weight:600;
-    font-size:clamp(30px,6vw,44px); line-height:1.14; margin:0 0 16px;
-    letter-spacing:-.01em;
+    font-family:'Fraunces',Georgia,serif; font-weight:500;
+    font-size:clamp(27px,4.6vw,34px); line-height:1.2;
+    margin:0 0 12px; color:var(--text); letter-spacing:-.005em;
   }
-  .updated{
-    display:inline-block; font-size:11px; letter-spacing:.16em; text-transform:uppercase;
-    color:var(--muted); border:1px solid var(--border);
-    border-radius:var(--r-full); padding:6px 15px; background:rgba(36,34,56,.7);
-  }
+  .updated{font-size:13.5px; color:var(--muted); margin:0 0 8px}
 
-  /* Sections as cards */
   h2{
-    font-family:'Alegreya SC',Georgia,serif; font-weight:700;
-    font-size:23px; letter-spacing:.05em; color:var(--text);
-    margin:0 0 18px; padding-bottom:13px;
-    border-bottom:1px solid var(--border);
-    display:flex; align-items:center; gap:11px;
-  }
-  h2::before{
-    content:""; width:7px; height:7px; flex:none;
-    background:var(--ember); transform:rotate(45deg);
-    box-shadow:0 0 10px rgba(240,192,64,.5);
+    font-family:'Fraunces',Georgia,serif; font-weight:500;
+    font-size:20px; line-height:1.35; color:var(--text);
+    margin:0 0 14px; letter-spacing:-.003em;
   }
   section{
-    background:linear-gradient(180deg,rgba(42,39,64,.62),rgba(36,34,56,.62));
-    border:1px solid var(--border); border-radius:var(--r-lg);
-    padding:28px 30px; margin:0 0 20px;
-    box-shadow:0 3px 18px rgba(0,0,0,.26);
+    padding:34px 0 0; margin:0;
+    border-top:1px solid var(--border-soft);
+    margin-top:34px;
   }
+  header + section{border-top:none; margin-top:20px; padding-top:26px}
   section > *:last-child{margin-bottom:0}
 
-  p{margin:0 0 15px; color:#ded2b6}
+  p{margin:0 0 14px}
   strong{color:var(--text); font-weight:500}
-  a{color:var(--crimson-text); text-decoration:none; border-bottom:1px solid rgba(224,120,104,.36)}
-  a:hover{color:var(--ember); border-bottom-color:rgba(240,192,64,.6)}
+  a{color:var(--accent); text-decoration:none; border-bottom:1px solid rgba(224,168,154,.3)}
+  a:hover{border-bottom-color:var(--accent)}
   code{
     font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:.86em;
-    background:var(--inset); border:1px solid var(--border);
-    border-radius:var(--r-sm); padding:2px 7px; color:var(--ember);
+    background:var(--inset); border-radius:var(--r); padding:1px 6px; color:var(--text);
   }
 
-  ul{margin:0 0 15px; padding:0; list-style:none}
-  li{position:relative; padding-left:24px; margin-bottom:11px; color:#ded2b6}
-  li::before{
-    content:""; position:absolute; left:6px; top:.68em;
-    width:5px; height:5px; background:var(--crimson); transform:rotate(45deg);
-  }
+  ul{margin:0 0 14px; padding-left:20px}
+  li{margin-bottom:9px; padding-left:4px}
+  li::marker{color:var(--muted)}
 
-  .table-wrap{overflow-x:auto; margin:0 0 15px; border-radius:var(--r-md); border:1px solid var(--border)}
+  .table-wrap{overflow-x:auto; margin:4px 0 16px}
   table{border-collapse:collapse; width:100%; font-size:14.5px; min-width:420px}
   th{
-    background:var(--inset); text-align:left; padding:13px 16px;
-    font-family:'Alegreya SC',Georgia,serif; font-weight:700;
-    font-size:13px; letter-spacing:.1em; color:var(--ember);
-    border-bottom:1px solid var(--border);
+    text-align:left; padding:0 18px 10px 0; font-weight:500;
+    font-size:12px; letter-spacing:.09em; text-transform:uppercase;
+    color:var(--muted); border-bottom:1px solid var(--border);
   }
-  td{padding:13px 16px; border-bottom:1px solid rgba(58,52,96,.5); color:#ded2b6}
+  td{padding:12px 18px 12px 0; border-bottom:1px solid var(--border-soft); vertical-align:top}
+  th:last-child,td:last-child{padding-right:0}
   tr:last-child td{border-bottom:none}
 
   footer{
-    text-align:center; margin-top:44px; padding-top:26px;
-    border-top:1px solid var(--border);
-    color:var(--disabled); font-size:12px; letter-spacing:.15em; text-transform:uppercase;
+    margin-top:56px; padding-top:22px;
+    border-top:1px solid var(--border-soft);
+    color:var(--muted); font-size:13px;
   }
 
   @media (max-width:600px){
-    header{padding:44px 0 30px}
-    section{padding:22px 19px; border-radius:var(--r-md)}
-    h2{font-size:20px}
-    body{font-size:15px}
-  }
-  @media (prefers-reduced-motion:no-preference){
-    section{animation:rise .5s ease both}
-    @keyframes rise{from{opacity:0; transform:translateY(9px)}to{opacity:1; transform:none}}
+    header{padding-top:52px}
+    body{font-size:16px}
+    h2{font-size:18.5px}
+    section{padding-top:28px; margin-top:28px}
   }
 </style>
 </head>
 <body>
 <div class="wrap">
 <header>
-  <div class="sigil">
-    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <rect x="4.5" y="10" width="15" height="10.5" rx="2.6" fill="#f0c040"/>
-      <path d="M7.8 10V7.4a4.2 4.2 0 0 1 8.4 0V10" stroke="#f0c040" stroke-width="2.1" stroke-linecap="round"/>
-      <circle cx="12" cy="14.3" r="1.5" fill="#1c1a2e"/>
-      <rect x="11.2" y="14.8" width="1.6" height="3.2" rx=".8" fill="#1c1a2e"/>
-    </svg>
-  </div>
   <p class="brand">LockedIn</p>
   <h1>Privacy Policy for LockedIn</h1>
-  <span class="updated">Updated 20 July 2026</span>
+  <p class="updated">Last updated 20 July 2026</p>
 </header>
 <section>
 <p>LockedIn ("the app", "we", "us") is a personal-productivity app that turns tasks into quests. This policy explains what we collect, why, and what control you have over it.</p>
@@ -254,7 +214,7 @@
 <h2>Contact</h2>
 <p>Questions or requests: <strong><a href="mailto:lockedinappsupport@gmail.com">lockedinappsupport@gmail.com</a></strong></p>
 </section>
-<footer>LockedIn · Lock in. Level up.</footer>
+<footer>&copy; 2026 LockedIn</footer>
 </div>
 </body>
 </html>
